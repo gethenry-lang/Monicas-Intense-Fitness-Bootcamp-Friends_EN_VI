@@ -1,0 +1,2137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Audio mit Wort-Highlighting und Div-Modulen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            line-height: 1.6;
+            padding-bottom: 150px;
+        }
+        .header-image {
+            width: 100%;
+            height: auto;
+            display: block;
+            margin-bottom: 20px;
+            border-radius: 5px;
+        }
+        .audio-player-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto 20px;
+            text-align: center;
+        }
+        audio {
+            width: 100%;
+            border-radius: 10px;
+        }
+        #textDisplay {
+            border: 1px solid #ccc;
+            padding: 15px;
+            min-height: 100px;
+            font-size: 1.2em;
+            white-space: normal;
+            background-color: #f9f9f9;
+            border-radius: 5px;
+        }
+        .word-pair {
+            display: inline-block;
+            margin: 0 10px 15px 0;
+            vertical-align: top;
+            line-height: 1.5;
+            cursor: pointer;
+        }
+        .current-word {
+            background-color: #add8e6;
+            font-weight: bold;
+            border-radius: 4px;
+            padding: 2px 5px;
+        }
+        .vietnamese-word, .german-translation {
+            display: block;
+            padding: 2px;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .toggle-btn, .speed-btn {
+            padding: 8px 15px;
+            background-color: #f0f0f0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.2s;
+        }
+        .toggle-btn:hover, .speed-btn:hover {
+            background-color: #e0e0e0;
+        }
+        .toggle-btn.active, .speed-btn.active {
+            background-color: #add8e6;
+            border-color: #7db8d1;
+        }
+        .player-fixed-bottom {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 800px;
+            background-color: #fff;
+            padding: 15px;
+            box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+            border-top: 1px solid #ccc;
+            z-index: 1000;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            box-sizing: border-box;
+        }
+        .player-controls {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 10px;
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+
+    <img src="Header.jpg" alt="Ein dekoratives Bild für den Header." class="header-image">
+
+    
+
+
+
+    
+    <div id="textDisplay">
+        <style>font-color: blue; </style>
+
+
+
+        
+<div class="word-pair" data-start-time="1920" data-end-time="2280">
+    <span class="german-translation">Okay.</span>
+    <span class="vietnamese-word">Được rồi.</span>
+</div>
+<div class="word-pair" data-start-time="2280" data-end-time="2640">
+    <span class="german-translation">What</span>
+    <span class="vietnamese-word">Cái gì</span>
+</div>
+<div class="word-pair" data-start-time="2640" data-end-time="2760">
+    <span class="german-translation">is</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="2760" data-end-time="2860">
+    <span class="german-translation">it</span>
+    <span class="vietnamese-word">Nó</span>
+</div>
+<div class="word-pair" data-start-time="2860" data-end-time="3040">
+    <span class="german-translation">about</span>
+    <span class="vietnamese-word">Về</span>
+</div>
+<div class="word-pair" data-start-time="3040" data-end-time="3180">
+    <span class="german-translation">me?</span>
+    <span class="vietnamese-word">Tôi?</span>
+</div>
+<div class="word-pair" data-start-time="3280" data-end-time="3340">
+    <span class="german-translation">Do</span>
+    <span class="vietnamese-word">LÀM</span>
+</div>
+<div class="word-pair" data-start-time="3340" data-end-time="3440">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="3440" data-end-time="3600">
+    <span class="german-translation">not</span>
+    <span class="vietnamese-word">không</span>
+</div>
+<div class="word-pair" data-start-time="3600" data-end-time="3800">
+    <span class="german-translation">look</span>
+    <span class="vietnamese-word">Nhìn</span>
+</div>
+<div class="word-pair" data-start-time="3800" data-end-time="4040">
+    <span class="german-translation">fun</span>
+    <span class="vietnamese-word">vui vẻ</span>
+</div>
+<div class="word-pair" data-start-time="4040" data-end-time="4280">
+    <span class="german-translation">enough?</span>
+    <span class="vietnamese-word">đủ?</span>
+</div>
+<div class="word-pair" data-start-time="4420" data-end-time="4500">
+    <span class="german-translation">Is</span>
+    <span class="vietnamese-word">Là</span>
+</div>
+<div class="word-pair" data-start-time="4500" data-end-time="4600">
+    <span class="german-translation">there</span>
+    <span class="vietnamese-word">ở đó</span>
+</div>
+<div class="word-pair" data-start-time="4600" data-end-time="4900">
+    <span class="german-translation">something</span>
+    <span class="vietnamese-word">thứ gì đó</span>
+</div>
+<div class="word-pair" data-start-time="4900" data-end-time="6220">
+    <span class="german-translation">repellent</span>
+    <span class="vietnamese-word">xua đuổi</span>
+</div>
+<div class="word-pair" data-start-time="6220" data-end-time="6600">
+    <span class="german-translation">about</span>
+    <span class="vietnamese-word">Về</span>
+</div>
+<div class="word-pair" data-start-time="6600" data-end-time="6960">
+    <span class="german-translation">me?</span>
+    <span class="vietnamese-word">Tôi?</span>
+</div>
+<div class="word-pair" data-start-time="8600" data-end-time="8960">
+    <span class="german-translation">So</span>
+    <span class="vietnamese-word">Vì thế</span>
+</div>
+<div class="word-pair" data-start-time="8960" data-end-time="9060">
+    <span class="german-translation">how</span>
+    <span class="vietnamese-word">Làm sao</span>
+</div>
+<div class="word-pair" data-start-time="9060" data-end-time="9160">
+    <span class="german-translation">was</span>
+    <span class="vietnamese-word">đã từng là</span>
+</div>
+<div class="word-pair" data-start-time="9160" data-end-time="9280">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="9280" data-end-time="9500">
+    <span class="german-translation">party?</span>
+    <span class="vietnamese-word">buổi tiệc?</span>
+</div>
+<div class="word-pair" data-start-time="9960" data-end-time="10100">
+    <span class="german-translation">Well,</span>
+    <span class="vietnamese-word">Tốt,</span>
+</div>
+<div class="word-pair" data-start-time="10120" data-end-time="10180">
+    <span class="german-translation">it</span>
+    <span class="vietnamese-word">Nó</span>
+</div>
+<div class="word-pair" data-start-time="10180" data-end-time="10300">
+    <span class="german-translation">couldn't</span>
+    <span class="vietnamese-word">không thể</span>
+</div>
+<div class="word-pair" data-start-time="10300" data-end-time="10440">
+    <span class="german-translation">have</span>
+    <span class="vietnamese-word">có</span>
+</div>
+<div class="word-pair" data-start-time="10440" data-end-time="10540">
+    <span class="german-translation">been</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="10540" data-end-time="10840">
+    <span class="german-translation">worse.</span>
+    <span class="vietnamese-word">tệ hơn.</span>
+</div>
+<div class="word-pair" data-start-time="11360" data-end-time="11540">
+    <span class="german-translation">A</span>
+    <span class="vietnamese-word">MỘT</span>
+</div>
+<div class="word-pair" data-start-time="11540" data-end-time="11720">
+    <span class="german-translation">woman</span>
+    <span class="vietnamese-word">đàn bà</span>
+</div>
+<div class="word-pair" data-start-time="11720" data-end-time="12060">
+    <span class="german-translation">literally</span>
+    <span class="vietnamese-word">theo đúng nghĩa đen</span>
+</div>
+<div class="word-pair" data-start-time="12060" data-end-time="12560">
+    <span class="german-translation">passed</span>
+    <span class="vietnamese-word">đi qua</span>
+</div>
+<div class="word-pair" data-start-time="12560" data-end-time="12920">
+    <span class="german-translation">through</span>
+    <span class="vietnamese-word">bởi vì</span>
+</div>
+<div class="word-pair" data-start-time="12920" data-end-time="13160">
+    <span class="german-translation">me.</span>
+    <span class="vietnamese-word">Tôi.</span>
+</div>
+<div class="word-pair" data-start-time="14160" data-end-time="14520">
+    <span class="german-translation">Okay,</span>
+    <span class="vietnamese-word">Được rồi,</span>
+</div>
+<div class="word-pair" data-start-time="14560" data-end-time="14760">
+    <span class="german-translation">so</span>
+    <span class="vietnamese-word">Vì thế</span>
+</div>
+<div class="word-pair" data-start-time="14760" data-end-time="14920">
+    <span class="german-translation">what</span>
+    <span class="vietnamese-word">Gì</span>
+</div>
+<div class="word-pair" data-start-time="14920" data-end-time="15060">
+    <span class="german-translation">is</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="15060" data-end-time="15200">
+    <span class="german-translation">it?</span>
+    <span class="vietnamese-word">Nó?</span>
+</div>
+<div class="word-pair" data-start-time="15260" data-end-time="15280">
+    <span class="german-translation">Am</span>
+    <span class="vietnamese-word">Là</span>
+</div>
+<div class="word-pair" data-start-time="15280" data-end-time="15380">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="15380" data-end-time="15760">
+    <span class="german-translation">hideously</span>
+    <span class="vietnamese-word">ghê tởm</span>
+</div>
+<div class="word-pair" data-start-time="15760" data-end-time="16440">
+    <span class="german-translation">unattractive?</span>
+    <span class="vietnamese-word">không hấp dẫn?</span>
+</div>
+<div class="word-pair" data-start-time="16860" data-end-time="17160">
+    <span class="german-translation">No,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="17240" data-end-time="17300">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="17300" data-end-time="17480">
+    <span class="german-translation">are</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="17480" data-end-time="17720">
+    <span class="german-translation">not.</span>
+    <span class="vietnamese-word">không.</span>
+</div>
+<div class="word-pair" data-start-time="17860" data-end-time="17920">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="17920" data-end-time="18020">
+    <span class="german-translation">are</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="18020" data-end-time="18420">
+    <span class="german-translation">very</span>
+    <span class="vietnamese-word">rất</span>
+</div>
+<div class="word-pair" data-start-time="18420" data-end-time="19020">
+    <span class="german-translation">attractive.</span>
+    <span class="vietnamese-word">hấp dẫn.</span>
+</div>
+<div class="word-pair" data-start-time="19740" data-end-time="19860">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="19860" data-end-time="19940">
+    <span class="german-translation">know</span>
+    <span class="vietnamese-word">biết</span>
+</div>
+<div class="word-pair" data-start-time="19940" data-end-time="20040">
+    <span class="german-translation">what?</span>
+    <span class="vietnamese-word">Gì?</span>
+</div>
+<div class="word-pair" data-start-time="20080" data-end-time="20140">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="20140" data-end-time="20260">
+    <span class="german-translation">go</span>
+    <span class="vietnamese-word">đi</span>
+</div>
+<div class="word-pair" data-start-time="20260" data-end-time="20420">
+    <span class="german-translation">through</span>
+    <span class="vietnamese-word">bởi vì</span>
+</div>
+<div class="word-pair" data-start-time="20420" data-end-time="20560">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="20560" data-end-time="20920">
+    <span class="german-translation">exact</span>
+    <span class="vietnamese-word">chính xác</span>
+</div>
+<div class="word-pair" data-start-time="20920" data-end-time="21200">
+    <span class="german-translation">same</span>
+    <span class="vietnamese-word">như nhau</span>
+</div>
+<div class="word-pair" data-start-time="21200" data-end-time="21500">
+    <span class="german-translation">thing.</span>
+    <span class="vietnamese-word">điều.</span>
+</div>
+<div class="word-pair" data-start-time="21900" data-end-time="22080">
+    <span class="german-translation">Every</span>
+    <span class="vietnamese-word">Mọi</span>
+</div>
+<div class="word-pair" data-start-time="22080" data-end-time="22280">
+    <span class="german-translation">time</span>
+    <span class="vietnamese-word">thời gian</span>
+</div>
+<div class="word-pair" data-start-time="22280" data-end-time="22400">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="22400" data-end-time="22540">
+    <span class="german-translation">put</span>
+    <span class="vietnamese-word">đặt</span>
+</div>
+<div class="word-pair" data-start-time="22540" data-end-time="22680">
+    <span class="german-translation">on</span>
+    <span class="vietnamese-word">TRÊN</span>
+</div>
+<div class="word-pair" data-start-time="22680" data-end-time="22820">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="22820" data-end-time="23020">
+    <span class="german-translation">little</span>
+    <span class="vietnamese-word">nhỏ bé</span>
+</div>
+<div class="word-pair" data-start-time="23020" data-end-time="23300">
+    <span class="german-translation">weight,</span>
+    <span class="vietnamese-word">cân nặng,</span>
+</div>
+<div class="word-pair" data-start-time="23380" data-end-time="23480">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="23480" data-end-time="23700">
+    <span class="german-translation">start</span>
+    <span class="vietnamese-word">bắt đầu</span>
+</div>
+<div class="word-pair" data-start-time="23700" data-end-time="24200">
+    <span class="german-translation">questioning</span>
+    <span class="vietnamese-word">tra hỏi</span>
+</div>
+<div class="word-pair" data-start-time="24200" data-end-time="24760">
+    <span class="german-translation">everything.</span>
+    <span class="vietnamese-word">mọi thứ.</span>
+</div>
+<div class="word-pair" data-start-time="27740" data-end-time="28140">
+    <span class="german-translation">Whoa,</span>
+    <span class="vietnamese-word">Ôi,</span>
+</div>
+<div class="word-pair" data-start-time="28300" data-end-time="28460">
+    <span class="german-translation">whoa.</span>
+    <span class="vietnamese-word">ôi.</span>
+</div>
+<div class="word-pair" data-start-time="28740" data-end-time="28820">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="28820" data-end-time="29980">
+    <span class="german-translation">put</span>
+    <span class="vietnamese-word">đặt</span>
+</div>
+<div class="word-pair" data-start-time="29980" data-end-time="30140">
+    <span class="german-translation">on</span>
+    <span class="vietnamese-word">TRÊN</span>
+</div>
+<div class="word-pair" data-start-time="30140" data-end-time="30260">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="30260" data-end-time="30340">
+    <span class="german-translation">little</span>
+    <span class="vietnamese-word">nhỏ bé</span>
+</div>
+<div class="word-pair" data-start-time="30340" data-end-time="30580">
+    <span class="german-translation">weight?</span>
+    <span class="vietnamese-word">cân nặng?</span>
+</div>
+<div class="word-pair" data-start-time="32020" data-end-time="32420">
+    <span class="german-translation">Yeah,</span>
+    <span class="vietnamese-word">Vâng,</span>
+</div>
+<div class="word-pair" data-start-time="32540" data-end-time="32720">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="32720" data-end-time="32840">
+    <span class="german-translation">don't</span>
+    <span class="vietnamese-word">đừng</span>
+</div>
+<div class="word-pair" data-start-time="32840" data-end-time="33120">
+    <span class="german-translation">know.</span>
+    <span class="vietnamese-word">biết.</span>
+</div>
+<div class="word-pair" data-start-time="35860" data-end-time="36260">
+    <span class="german-translation">No,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="36600" data-end-time="36800">
+    <span class="german-translation">not</span>
+    <span class="vietnamese-word">không</span>
+</div>
+<div class="word-pair" data-start-time="36800" data-end-time="37160">
+    <span class="german-translation">weight.</span>
+    <span class="vietnamese-word">cân nặng.</span>
+</div>
+<div class="word-pair" data-start-time="37500" data-end-time="37860">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="37860" data-end-time="38000">
+    <span class="german-translation">know,</span>
+    <span class="vietnamese-word">biết,</span>
+</div>
+<div class="word-pair" data-start-time="38120" data-end-time="38240">
+    <span class="german-translation">more</span>
+    <span class="vietnamese-word">hơn</span>
+</div>
+<div class="word-pair" data-start-time="38240" data-end-time="38460">
+    <span class="german-translation">like</span>
+    <span class="vietnamese-word">giống</span>
+</div>
+<div class="word-pair" data-start-time="38460" data-end-time="39040">
+    <span class="german-translation">insulation.</span>
+    <span class="vietnamese-word">cách nhiệt.</span>
+</div>
+<div class="word-pair" data-start-time="40980" data-end-time="41380">
+    <span class="german-translation">Chandler,</span>
+    <span class="vietnamese-word">Chandler,</span>
+</div>
+<div class="word-pair" data-start-time="41800" data-end-time="42040">
+    <span class="german-translation">I'm</span>
+    <span class="vietnamese-word">Tôi</span>
+</div>
+<div class="word-pair" data-start-time="42040" data-end-time="42400">
+    <span class="german-translation">unemployed</span>
+    <span class="vietnamese-word">thất nghiệp</span>
+</div>
+<div class="word-pair" data-start-time="42400" data-end-time="42660">
+    <span class="german-translation">and</span>
+    <span class="vietnamese-word">Và</span>
+</div>
+<div class="word-pair" data-start-time="42660" data-end-time="42920">
+    <span class="german-translation">dire</span>
+    <span class="vietnamese-word">thảm khốc</span>
+</div>
+<div class="word-pair" data-start-time="42920" data-end-time="43100">
+    <span class="german-translation">need</span>
+    <span class="vietnamese-word">nhu cầu</span>
+</div>
+<div class="word-pair" data-start-time="43100" data-end-time="43220">
+    <span class="german-translation">of</span>
+    <span class="vietnamese-word">của</span>
+</div>
+<div class="word-pair" data-start-time="43220" data-end-time="43300">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="43300" data-end-time="43700">
+    <span class="german-translation">project.</span>
+    <span class="vietnamese-word">dự án.</span>
+</div>
+<div class="word-pair" data-start-time="44040" data-end-time="44140">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="44140" data-end-time="44200">
+    <span class="german-translation">want</span>
+    <span class="vietnamese-word">muốn</span>
+</div>
+<div class="word-pair" data-start-time="44200" data-end-time="44300">
+    <span class="german-translation">to</span>
+    <span class="vietnamese-word">ĐẾN</span>
+</div>
+<div class="word-pair" data-start-time="44300" data-end-time="44460">
+    <span class="german-translation">work</span>
+    <span class="vietnamese-word">công việc</span>
+</div>
+<div class="word-pair" data-start-time="44460" data-end-time="44660">
+    <span class="german-translation">out?</span>
+    <span class="vietnamese-word">ngoài?</span>
+</div>
+<div class="word-pair" data-start-time="44800" data-end-time="44960">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="44960" data-end-time="45100">
+    <span class="german-translation">can</span>
+    <span class="vietnamese-word">Có thể</span>
+</div>
+<div class="word-pair" data-start-time="45100" data-end-time="45280">
+    <span class="german-translation">remake</span>
+    <span class="vietnamese-word">làm lại</span>
+</div>
+<div class="word-pair" data-start-time="45280" data-end-time="45600">
+    <span class="german-translation">you.</span>
+    <span class="vietnamese-word">Bạn.</span>
+</div>
+<div class="word-pair" data-start-time="46140" data-end-time="46540">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="46540" data-end-time="46660">
+    <span class="german-translation">know,</span>
+    <span class="vietnamese-word">biết,</span>
+</div>
+<div class="word-pair" data-start-time="46760" data-end-time="46860">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="46860" data-end-time="47100">
+    <span class="german-translation">would,</span>
+    <span class="vietnamese-word">sẽ,</span>
+</div>
+<div class="word-pair" data-start-time="47240" data-end-time="47320">
+    <span class="german-translation">but</span>
+    <span class="vietnamese-word">Nhưng</span>
+</div>
+<div class="word-pair" data-start-time="47320" data-end-time="47520">
+    <span class="german-translation">that</span>
+    <span class="vietnamese-word">cái đó</span>
+</div>
+<div class="word-pair" data-start-time="47520" data-end-time="47680">
+    <span class="german-translation">might</span>
+    <span class="vietnamese-word">có thể</span>
+</div>
+<div class="word-pair" data-start-time="47680" data-end-time="47960">
+    <span class="german-translation">get</span>
+    <span class="vietnamese-word">lấy</span>
+</div>
+<div class="word-pair" data-start-time="47960" data-end-time="48100">
+    <span class="german-translation">in</span>
+    <span class="vietnamese-word">TRONG</span>
+</div>
+<div class="word-pair" data-start-time="48100" data-end-time="48180">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="48180" data-end-time="48320">
+    <span class="german-translation">way</span>
+    <span class="vietnamese-word">đường</span>
+</div>
+<div class="word-pair" data-start-time="48320" data-end-time="48480">
+    <span class="german-translation">of</span>
+    <span class="vietnamese-word">của</span>
+</div>
+<div class="word-pair" data-start-time="48480" data-end-time="48640">
+    <span class="german-translation">my</span>
+    <span class="vietnamese-word">Của tôi</span>
+</div>
+<div class="word-pair" data-start-time="48640" data-end-time="48940">
+    <span class="german-translation">lying</span>
+    <span class="vietnamese-word">nằm</span>
+</div>
+<div class="word-pair" data-start-time="48940" data-end-time="49180">
+    <span class="german-translation">around</span>
+    <span class="vietnamese-word">xung quanh</span>
+</div>
+<div class="word-pair" data-start-time="49180" data-end-time="49640">
+    <span class="german-translation">time.</span>
+    <span class="vietnamese-word">thời gian.</span>
+</div>
+<div class="word-pair" data-start-time="50600" data-end-time="51000">
+    <span class="german-translation">Please?</span>
+    <span class="vietnamese-word">Vui lòng?</span>
+</div>
+<div class="word-pair" data-start-time="51440" data-end-time="51820">
+    <span class="german-translation">Yeah,</span>
+    <span class="vietnamese-word">Vâng,</span>
+</div>
+<div class="word-pair" data-start-time="51940" data-end-time="52120">
+    <span class="german-translation">let</span>
+    <span class="vietnamese-word">cho phép</span>
+</div>
+<div class="word-pair" data-start-time="52120" data-end-time="52280">
+    <span class="german-translation">her</span>
+    <span class="vietnamese-word">cô ấy</span>
+</div>
+<div class="word-pair" data-start-time="52280" data-end-time="52480">
+    <span class="german-translation">do</span>
+    <span class="vietnamese-word">LÀM</span>
+</div>
+<div class="word-pair" data-start-time="52480" data-end-time="52680">
+    <span class="german-translation">it.</span>
+    <span class="vietnamese-word">Nó.</span>
+</div>
+<div class="word-pair" data-start-time="53420" data-end-time="53940">
+    <span class="german-translation">Okay,</span>
+    <span class="vietnamese-word">Được rồi,</span>
+</div>
+<div class="word-pair" data-start-time="54200" data-end-time="54440">
+    <span class="german-translation">alright.</span>
+    <span class="vietnamese-word">được rồi.</span>
+</div>
+<div class="word-pair" data-start-time="54860" data-end-time="55080">
+    <span class="german-translation">But</span>
+    <span class="vietnamese-word">Nhưng</span>
+</div>
+<div class="word-pair" data-start-time="55080" data-end-time="55160">
+    <span class="german-translation">if</span>
+    <span class="vietnamese-word">nếu như</span>
+</div>
+<div class="word-pair" data-start-time="55160" data-end-time="55240">
+    <span class="german-translation">we</span>
+    <span class="vietnamese-word">chúng tôi</span>
+</div>
+<div class="word-pair" data-start-time="55240" data-end-time="55400">
+    <span class="german-translation">put</span>
+    <span class="vietnamese-word">đặt</span>
+</div>
+<div class="word-pair" data-start-time="55400" data-end-time="55500">
+    <span class="german-translation">on</span>
+    <span class="vietnamese-word">TRÊN</span>
+</div>
+<div class="word-pair" data-start-time="55500" data-end-time="56040">
+    <span class="german-translation">spandex,</span>
+    <span class="vietnamese-word">vải thun,</span>
+</div>
+<div class="word-pair" data-start-time="56120" data-end-time="56280">
+    <span class="german-translation">my</span>
+    <span class="vietnamese-word">Của tôi</span>
+</div>
+<div class="word-pair" data-start-time="56280" data-end-time="56540">
+    <span class="german-translation">boobs</span>
+    <span class="vietnamese-word">ngực</span>
+</div>
+<div class="word-pair" data-start-time="56540" data-end-time="56700">
+    <span class="german-translation">are</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="56700" data-end-time="56880">
+    <span class="german-translation">bigger</span>
+    <span class="vietnamese-word">lớn hơn</span>
+</div>
+<div class="word-pair" data-start-time="56880" data-end-time="57080">
+    <span class="german-translation">than</span>
+    <span class="vietnamese-word">hơn</span>
+</div>
+<div class="word-pair" data-start-time="57080" data-end-time="57240">
+    <span class="german-translation">yours.</span>
+    <span class="vietnamese-word">của bạn.</span>
+</div>
+<div class="word-pair" data-start-time="57380" data-end-time="57400">
+    <span class="german-translation">I'm</span>
+    <span class="vietnamese-word">Tôi</span>
+</div>
+<div class="word-pair" data-start-time="57400" data-end-time="57580">
+    <span class="german-translation">going</span>
+    <span class="vietnamese-word">đang đi</span>
+</div>
+<div class="word-pair" data-start-time="57580" data-end-time="57880">
+    <span class="german-translation">home.</span>
+    <span class="vietnamese-word">trang chủ.</span>
+</div>
+<div class="word-pair" data-start-time="58920" data-end-time="59440">
+    <span class="german-translation">Your</span>
+    <span class="vietnamese-word">Của bạn</span>
+</div>
+<div class="word-pair" data-start-time="59440" data-end-time="59940">
+    <span class="german-translation">boobs</span>
+    <span class="vietnamese-word">ngực</span>
+</div>
+<div class="word-pair" data-start-time="59940" data-end-time="60140">
+    <span class="german-translation">are</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="60140" data-end-time="60620">
+    <span class="german-translation">fine.</span>
+    <span class="vietnamese-word">khỏe.</span>
+</div>
+<div class="word-pair" data-start-time="60920" data-end-time="61060">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="61060" data-end-time="61400">
+    <span class="german-translation">never</span>
+    <span class="vietnamese-word">không bao giờ</span>
+</div>
+<div class="word-pair" data-start-time="61400" data-end-time="61600">
+    <span class="german-translation">should</span>
+    <span class="vietnamese-word">nên</span>
+</div>
+<div class="word-pair" data-start-time="61600" data-end-time="61740">
+    <span class="german-translation">have</span>
+    <span class="vietnamese-word">có</span>
+</div>
+<div class="word-pair" data-start-time="61740" data-end-time="61880">
+    <span class="german-translation">said</span>
+    <span class="vietnamese-word">nói</span>
+</div>
+<div class="word-pair" data-start-time="61880" data-end-time="62200">
+    <span class="german-translation">anything.</span>
+    <span class="vietnamese-word">bất cứ điều gì.</span>
+</div>
+<div class="word-pair" data-start-time="62600" data-end-time="62700">
+    <span class="german-translation">Come</span>
+    <span class="vietnamese-word">Đến</span>
+</div>
+<div class="word-pair" data-start-time="62700" data-end-time="62920">
+    <span class="german-translation">here.</span>
+    <span class="vietnamese-word">đây.</span>
+</div>
+<div class="word-pair" data-start-time="63420" data-end-time="63540">
+    <span class="german-translation">Come</span>
+    <span class="vietnamese-word">Đến</span>
+</div>
+<div class="word-pair" data-start-time="63540" data-end-time="63820">
+    <span class="german-translation">here.</span>
+    <span class="vietnamese-word">đây.</span>
+</div>
+<div class="word-pair" data-start-time="66620" data-end-time="67140">
+    <span class="german-translation">Oh,</span>
+    <span class="vietnamese-word">Ồ,</span>
+</div>
+<div class="word-pair" data-start-time="67260" data-end-time="67660">
+    <span class="german-translation">can't</span>
+    <span class="vietnamese-word">không thể</span>
+</div>
+<div class="word-pair" data-start-time="67660" data-end-time="67940">
+    <span class="german-translation">make</span>
+    <span class="vietnamese-word">làm</span>
+</div>
+<div class="word-pair" data-start-time="67940" data-end-time="68600">
+    <span class="german-translation">hands</span>
+    <span class="vietnamese-word">bàn tay</span>
+</div>
+<div class="word-pair" data-start-time="68600" data-end-time="69200">
+    <span class="german-translation">meet.</span>
+    <span class="vietnamese-word">gặp.</span>
+</div>
+<div class="word-pair" data-start-time="72960" data-end-time="73480">
+    <span class="german-translation">Okay,</span>
+    <span class="vietnamese-word">Được rồi,</span>
+</div>
+<div class="word-pair" data-start-time="73480" data-end-time="74000">
+    <span class="german-translation">let's</span>
+    <span class="vietnamese-word">hãy</span>
+</div>
+<div class="word-pair" data-start-time="74000" data-end-time="74120">
+    <span class="german-translation">do</span>
+    <span class="vietnamese-word">LÀM</span>
+</div>
+<div class="word-pair" data-start-time="74120" data-end-time="74320">
+    <span class="german-translation">it.</span>
+    <span class="vietnamese-word">Nó.</span>
+</div>
+<div class="word-pair" data-start-time="79620" data-end-time="80140">
+    <span class="german-translation">What?</span>
+    <span class="vietnamese-word">Cái gì?</span>
+</div>
+<div class="word-pair" data-start-time="80940" data-end-time="81540">
+    <span class="german-translation">Nothing.</span>
+    <span class="vietnamese-word">Không có gì.</span>
+</div>
+<div class="word-pair" data-start-time="81780" data-end-time="82000">
+    <span class="german-translation">Just</span>
+    <span class="vietnamese-word">Chỉ</span>
+</div>
+<div class="word-pair" data-start-time="82000" data-end-time="82360">
+    <span class="german-translation">never</span>
+    <span class="vietnamese-word">không bao giờ</span>
+</div>
+<div class="word-pair" data-start-time="82360" data-end-time="82600">
+    <span class="german-translation">seen</span>
+    <span class="vietnamese-word">đã xem</span>
+</div>
+<div class="word-pair" data-start-time="82600" data-end-time="82800">
+    <span class="german-translation">your</span>
+    <span class="vietnamese-word">của bạn</span>
+</div>
+<div class="word-pair" data-start-time="82800" data-end-time="83000">
+    <span class="german-translation">little</span>
+    <span class="vietnamese-word">nhỏ bé</span>
+</div>
+<div class="word-pair" data-start-time="83000" data-end-time="83320">
+    <span class="german-translation">stretchy</span>
+    <span class="vietnamese-word">co giãn</span>
+</div>
+<div class="word-pair" data-start-time="83320" data-end-time="83620">
+    <span class="german-translation">pants</span>
+    <span class="vietnamese-word">quần dài</span>
+</div>
+<div class="word-pair" data-start-time="83620" data-end-time="83940">
+    <span class="german-translation">before.</span>
+    <span class="vietnamese-word">trước.</span>
+</div>
+<div class="word-pair" data-start-time="86240" data-end-time="86840">
+    <span class="german-translation">And</span>
+    <span class="vietnamese-word">Và</span>
+</div>
+<div class="word-pair" data-start-time="86840" data-end-time="87020">
+    <span class="german-translation">we're</span>
+    <span class="vietnamese-word">đã từng</span>
+</div>
+<div class="word-pair" data-start-time="87020" data-end-time="87320">
+    <span class="german-translation">changing.</span>
+    <span class="vietnamese-word">đang thay đổi.</span>
+</div>
+<div class="word-pair" data-start-time="88320" data-end-time="88760">
+    <span class="german-translation">Ow,</span>
+    <span class="vietnamese-word">Ôi,</span>
+</div>
+<div class="word-pair" data-start-time="88940" data-end-time="89060">
+    <span class="german-translation">ow,</span>
+    <span class="vietnamese-word">ôi,</span>
+</div>
+<div class="word-pair" data-start-time="89280" data-end-time="89640">
+    <span class="german-translation">ow,</span>
+    <span class="vietnamese-word">ôi,</span>
+</div>
+<div class="word-pair" data-start-time="90000" data-end-time="90160">
+    <span class="german-translation">ow.</span>
+    <span class="vietnamese-word">ôi.</span>
+</div>
+<div class="word-pair" data-start-time="99540" data-end-time="100140">
+    <span class="german-translation">She's</span>
+    <span class="vietnamese-word">cô ấy</span>
+</div>
+<div class="word-pair" data-start-time="100140" data-end-time="100460">
+    <span class="german-translation">insane.</span>
+    <span class="vietnamese-word">điên cuồng.</span>
+</div>
+<div class="word-pair" data-start-time="100980" data-end-time="101120">
+    <span class="german-translation">The</span>
+    <span class="vietnamese-word">các</span>
+</div>
+<div class="word-pair" data-start-time="101120" data-end-time="101240">
+    <span class="german-translation">woman</span>
+    <span class="vietnamese-word">đàn bà</span>
+</div>
+<div class="word-pair" data-start-time="101240" data-end-time="101380">
+    <span class="german-translation">is</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="101380" data-end-time="101760">
+    <span class="german-translation">insane.</span>
+    <span class="vietnamese-word">điên cuồng.</span>
+</div>
+<div class="word-pair" data-start-time="102200" data-end-time="102500">
+    <span class="german-translation">It's</span>
+    <span class="vietnamese-word">Của nó</span>
+</div>
+<div class="word-pair" data-start-time="102500" data-end-time="102800">
+    <span class="german-translation">before</span>
+    <span class="vietnamese-word">trước</span>
+</div>
+<div class="word-pair" data-start-time="102800" data-end-time="103140">
+    <span class="german-translation">work,</span>
+    <span class="vietnamese-word">công việc,</span>
+</div>
+<div class="word-pair" data-start-time="103360" data-end-time="103520">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="103520" data-end-time="103740">
+    <span class="german-translation">after</span>
+    <span class="vietnamese-word">sau đó</span>
+</div>
+<div class="word-pair" data-start-time="103740" data-end-time="104000">
+    <span class="german-translation">work,</span>
+    <span class="vietnamese-word">công việc,</span>
+</div>
+<div class="word-pair" data-start-time="104060" data-end-time="104200">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="104200" data-end-time="104420">
+    <span class="german-translation">during</span>
+    <span class="vietnamese-word">trong lúc</span>
+</div>
+<div class="word-pair" data-start-time="104420" data-end-time="104800">
+    <span class="german-translation">work.</span>
+    <span class="vietnamese-word">công việc.</span>
+</div>
+<div class="word-pair" data-start-time="105200" data-end-time="105380">
+    <span class="german-translation">She's</span>
+    <span class="vietnamese-word">cô ấy</span>
+</div>
+<div class="word-pair" data-start-time="105380" data-end-time="105480">
+    <span class="german-translation">got</span>
+    <span class="vietnamese-word">lấy</span>
+</div>
+<div class="word-pair" data-start-time="105480" data-end-time="105560">
+    <span class="german-translation">me</span>
+    <span class="vietnamese-word">Tôi</span>
+</div>
+<div class="word-pair" data-start-time="105560" data-end-time="105700">
+    <span class="german-translation">doing</span>
+    <span class="vietnamese-word">đang làm</span>
+</div>
+<div class="word-pair" data-start-time="105700" data-end-time="106040">
+    <span class="german-translation">butt</span>
+    <span class="vietnamese-word">mông</span>
+</div>
+<div class="word-pair" data-start-time="106040" data-end-time="106420">
+    <span class="german-translation">clenches</span>
+    <span class="vietnamese-word">siết chặt</span>
+</div>
+<div class="word-pair" data-start-time="106420" data-end-time="106600">
+    <span class="german-translation">at</span>
+    <span class="vietnamese-word">Tại</span>
+</div>
+<div class="word-pair" data-start-time="106600" data-end-time="106700">
+    <span class="german-translation">my</span>
+    <span class="vietnamese-word">Của tôi</span>
+</div>
+<div class="word-pair" data-start-time="106700" data-end-time="107120">
+    <span class="german-translation">desk.</span>
+    <span class="vietnamese-word">bàn làm việc.</span>
+</div>
+<div class="word-pair" data-start-time="108280" data-end-time="108840">
+    <span class="german-translation">And</span>
+    <span class="vietnamese-word">Và</span>
+</div>
+<div class="word-pair" data-start-time="108840" data-end-time="109060">
+    <span class="german-translation">now</span>
+    <span class="vietnamese-word">Hiện nay</span>
+</div>
+<div class="word-pair" data-start-time="109060" data-end-time="109400">
+    <span class="german-translation">they</span>
+    <span class="vietnamese-word">họ</span>
+</div>
+<div class="word-pair" data-start-time="109400" data-end-time="109580">
+    <span class="german-translation">won't</span>
+    <span class="vietnamese-word">sẽ không</span>
+</div>
+<div class="word-pair" data-start-time="109580" data-end-time="109720">
+    <span class="german-translation">bring</span>
+    <span class="vietnamese-word">mang đến</span>
+</div>
+<div class="word-pair" data-start-time="109720" data-end-time="109860">
+    <span class="german-translation">me</span>
+    <span class="vietnamese-word">Tôi</span>
+</div>
+<div class="word-pair" data-start-time="109860" data-end-time="109980">
+    <span class="german-translation">my</span>
+    <span class="vietnamese-word">Của tôi</span>
+</div>
+<div class="word-pair" data-start-time="109980" data-end-time="110240">
+    <span class="german-translation">mail</span>
+    <span class="vietnamese-word">thư</span>
+</div>
+<div class="word-pair" data-start-time="110240" data-end-time="110600">
+    <span class="german-translation">anymore.</span>
+    <span class="vietnamese-word">nữa.</span>
+</div>
+<div class="word-pair" data-start-time="124259" data-end-time="124820">
+    <span class="german-translation">Oh,</span>
+    <span class="vietnamese-word">Ồ,</span>
+</div>
+<div class="word-pair" data-start-time="127920" data-end-time="128160">
+    <span class="german-translation">no,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="128360" data-end-time="128880">
+    <span class="german-translation">no,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="128880" data-end-time="129500">
+    <span class="german-translation">no,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="129500" data-end-time="129860">
+    <span class="german-translation">no,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="129860" data-end-time="130180">
+    <span class="german-translation">no,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="130180" data-end-time="130479">
+    <span class="german-translation">no.</span>
+    <span class="vietnamese-word">KHÔNG.</span>
+</div>
+<div class="word-pair" data-start-time="132540" data-end-time="133100">
+    <span class="german-translation">Monica,</span>
+    <span class="vietnamese-word">Monica,</span>
+</div>
+<div class="word-pair" data-start-time="133180" data-end-time="133340">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="133340" data-end-time="133540">
+    <span class="german-translation">Sunday</span>
+    <span class="vietnamese-word">Chủ nhật</span>
+</div>
+<div class="word-pair" data-start-time="133540" data-end-time="133880">
+    <span class="german-translation">morning.</span>
+    <span class="vietnamese-word">buổi sáng.</span>
+</div>
+<div class="word-pair" data-start-time="134320" data-end-time="134480">
+    <span class="german-translation">I'm</span>
+    <span class="vietnamese-word">Tôi</span>
+</div>
+<div class="word-pair" data-start-time="134480" data-end-time="134600">
+    <span class="german-translation">not</span>
+    <span class="vietnamese-word">không</span>
+</div>
+<div class="word-pair" data-start-time="134600" data-end-time="134820">
+    <span class="german-translation">running</span>
+    <span class="vietnamese-word">đang chạy</span>
+</div>
+<div class="word-pair" data-start-time="134820" data-end-time="134960">
+    <span class="german-translation">on</span>
+    <span class="vietnamese-word">TRÊN</span>
+</div>
+<div class="word-pair" data-start-time="134960" data-end-time="135040">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="135040" data-end-time="135320">
+    <span class="german-translation">Sunday.</span>
+    <span class="vietnamese-word">Chủ nhật.</span>
+</div>
+<div class="word-pair" data-start-time="135320" data-end-time="136440">
+    <span class="german-translation">Why</span>
+    <span class="vietnamese-word">Tại sao</span>
+</div>
+<div class="word-pair" data-start-time="136440" data-end-time="136640">
+    <span class="german-translation">not?</span>
+    <span class="vietnamese-word">không?</span>
+</div>
+<div class="word-pair" data-start-time="136920" data-end-time="137060">
+    <span class="german-translation">Because</span>
+    <span class="vietnamese-word">Bởi vì</span>
+</div>
+<div class="word-pair" data-start-time="137060" data-end-time="137240">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="137240" data-end-time="137480">
+    <span class="german-translation">Sunday.</span>
+    <span class="vietnamese-word">Chủ nhật.</span>
+</div>
+<div class="word-pair" data-start-time="139020" data-end-time="139620">
+    <span class="german-translation">It's</span>
+    <span class="vietnamese-word">Của nó</span>
+</div>
+<div class="word-pair" data-start-time="139620" data-end-time="140080">
+    <span class="german-translation">God's</span>
+    <span class="vietnamese-word">của Chúa</span>
+</div>
+<div class="word-pair" data-start-time="140080" data-end-time="140280">
+    <span class="german-translation">day.</span>
+    <span class="vietnamese-word">ngày.</span>
+</div>
+<div class="word-pair" data-start-time="142420" data-end-time="143020">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="143020" data-end-time="143620">
+    <span class="german-translation">say</span>
+    <span class="vietnamese-word">nói</span>
+</div>
+<div class="word-pair" data-start-time="143620" data-end-time="143960">
+    <span class="german-translation">stop,</span>
+    <span class="vietnamese-word">dừng lại,</span>
+</div>
+<div class="word-pair" data-start-time="144340" data-end-time="144520">
+    <span class="german-translation">and</span>
+    <span class="vietnamese-word">Và</span>
+</div>
+<div class="word-pair" data-start-time="144520" data-end-time="144720">
+    <span class="german-translation">we</span>
+    <span class="vietnamese-word">chúng tôi</span>
+</div>
+<div class="word-pair" data-start-time="144720" data-end-time="144980">
+    <span class="german-translation">stop.</span>
+    <span class="vietnamese-word">dừng lại.</span>
+</div>
+<div class="word-pair" data-start-time="145300" data-end-time="145840">
+    <span class="german-translation">Okay.</span>
+    <span class="vietnamese-word">Được rồi.</span>
+</div>
+<div class="word-pair" data-start-time="146600" data-end-time="147080">
+    <span class="german-translation">Stop.</span>
+    <span class="vietnamese-word">Dừng lại.</span>
+</div>
+<div class="word-pair" data-start-time="147700" data-end-time="148300">
+    <span class="german-translation">No,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="148420" data-end-time="148680">
+    <span class="german-translation">come</span>
+    <span class="vietnamese-word">đến</span>
+</div>
+<div class="word-pair" data-start-time="148680" data-end-time="148920">
+    <span class="german-translation">on!</span>
+    <span class="vietnamese-word">TRÊN!</span>
+</div>
+<div class="word-pair" data-start-time="149020" data-end-time="149180">
+    <span class="german-translation">We</span>
+    <span class="vietnamese-word">Chúng tôi</span>
+</div>
+<div class="word-pair" data-start-time="149180" data-end-time="149620">
+    <span class="german-translation">can't</span>
+    <span class="vietnamese-word">không thể</span>
+</div>
+<div class="word-pair" data-start-time="149620" data-end-time="149920">
+    <span class="german-translation">stop!</span>
+    <span class="vietnamese-word">dừng lại!</span>
+</div>
+<div class="word-pair" data-start-time="150100" data-end-time="150280">
+    <span class="german-translation">Come</span>
+    <span class="vietnamese-word">Đến</span>
+</div>
+<div class="word-pair" data-start-time="150280" data-end-time="150360">
+    <span class="german-translation">on,</span>
+    <span class="vietnamese-word">TRÊN,</span>
+</div>
+<div class="word-pair" data-start-time="150360" data-end-time="150480">
+    <span class="german-translation">we</span>
+    <span class="vietnamese-word">chúng tôi</span>
+</div>
+<div class="word-pair" data-start-time="150480" data-end-time="150620">
+    <span class="german-translation">got</span>
+    <span class="vietnamese-word">lấy</span>
+</div>
+<div class="word-pair" data-start-time="150620" data-end-time="150860">
+    <span class="german-translation">three</span>
+    <span class="vietnamese-word">ba</span>
+</div>
+<div class="word-pair" data-start-time="150860" data-end-time="151040">
+    <span class="german-translation">more</span>
+    <span class="vietnamese-word">hơn</span>
+</div>
+<div class="word-pair" data-start-time="151040" data-end-time="151340">
+    <span class="german-translation">pounds</span>
+    <span class="vietnamese-word">bảng Anh</span>
+</div>
+<div class="word-pair" data-start-time="151340" data-end-time="151580">
+    <span class="german-translation">to</span>
+    <span class="vietnamese-word">ĐẾN</span>
+</div>
+<div class="word-pair" data-start-time="151580" data-end-time="151800">
+    <span class="german-translation">go.</span>
+    <span class="vietnamese-word">đi.</span>
+</div>
+<div class="word-pair" data-start-time="152120" data-end-time="152520">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="152520" data-end-time="152740">
+    <span class="german-translation">am</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="152740" data-end-time="152860">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="152860" data-end-time="153120">
+    <span class="german-translation">energy</span>
+    <span class="vietnamese-word">năng lượng</span>
+</div>
+<div class="word-pair" data-start-time="153120" data-end-time="153440">
+    <span class="german-translation">train,</span>
+    <span class="vietnamese-word">xe lửa,</span>
+</div>
+<div class="word-pair" data-start-time="153520" data-end-time="153660">
+    <span class="german-translation">and</span>
+    <span class="vietnamese-word">Và</span>
+</div>
+<div class="word-pair" data-start-time="153660" data-end-time="154000">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="154000" data-end-time="154300">
+    <span class="german-translation">are</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="154300" data-end-time="154500">
+    <span class="german-translation">on</span>
+    <span class="vietnamese-word">TRÊN</span>
+</div>
+<div class="word-pair" data-start-time="154500" data-end-time="154780">
+    <span class="german-translation">board.</span>
+    <span class="vietnamese-word">Cái bảng.</span>
+</div>
+<div class="word-pair" data-start-time="155260" data-end-time="155420">
+    <span class="german-translation">Woo</span>
+    <span class="vietnamese-word">Woo</span>
+</div>
+<div class="word-pair" data-start-time="155420" data-end-time="155740">
+    <span class="german-translation">-woo!</span>
+    <span class="vietnamese-word">- ôi!</span>
+</div>
+<div class="word-pair" data-start-time="156460" data-end-time="157060">
+    <span class="german-translation">Woo</span>
+    <span class="vietnamese-word">Woo</span>
+</div>
+<div class="word-pair" data-start-time="157060" data-end-time="157460">
+    <span class="german-translation">-woo!</span>
+    <span class="vietnamese-word">- ôi!</span>
+</div>
+<div class="word-pair" data-start-time="158200" data-end-time="158800">
+    <span class="german-translation">Woo</span>
+    <span class="vietnamese-word">Woo</span>
+</div>
+<div class="word-pair" data-start-time="158800" data-end-time="159280">
+    <span class="german-translation">-woo!</span>
+    <span class="vietnamese-word">- ôi!</span>
+</div>
+<div class="word-pair" data-start-time="166519" data-end-time="167040">
+    <span class="german-translation">Monica,</span>
+    <span class="vietnamese-word">Monica,</span>
+</div>
+<div class="word-pair" data-start-time="167740" data-end-time="168220">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="168220" data-end-time="168360">
+    <span class="german-translation">6</span>
+    <span class="vietnamese-word">6</span>
+</div>
+<div class="word-pair" data-start-time="168360" data-end-time="168680">
+    <span class="german-translation">.30</span>
+    <span class="vietnamese-word">0,30</span>
+</div>
+<div class="word-pair" data-start-time="168680" data-end-time="168840">
+    <span class="german-translation">in</span>
+    <span class="vietnamese-word">TRONG</span>
+</div>
+<div class="word-pair" data-start-time="168840" data-end-time="168920">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="168920" data-end-time="169180">
+    <span class="german-translation">morning.</span>
+    <span class="vietnamese-word">buổi sáng.</span>
+</div>
+<div class="word-pair" data-start-time="170000" data-end-time="170520">
+    <span class="german-translation">We're</span>
+    <span class="vietnamese-word">Đã từng</span>
+</div>
+<div class="word-pair" data-start-time="170520" data-end-time="170700">
+    <span class="german-translation">not</span>
+    <span class="vietnamese-word">không</span>
+</div>
+<div class="word-pair" data-start-time="170700" data-end-time="171020">
+    <span class="german-translation">working</span>
+    <span class="vietnamese-word">đang làm việc</span>
+</div>
+<div class="word-pair" data-start-time="171020" data-end-time="171340">
+    <span class="german-translation">out.</span>
+    <span class="vietnamese-word">ngoài.</span>
+</div>
+<div class="word-pair" data-start-time="171620" data-end-time="171940">
+    <span class="german-translation">It's</span>
+    <span class="vietnamese-word">Của nó</span>
+</div>
+<div class="word-pair" data-start-time="171940" data-end-time="172240">
+    <span class="german-translation">over.</span>
+    <span class="vietnamese-word">qua.</span>
+</div>
+<div class="word-pair" data-start-time="173260" data-end-time="173780">
+    <span class="german-translation">No</span>
+    <span class="vietnamese-word">KHÔNG</span>
+</div>
+<div class="word-pair" data-start-time="173780" data-end-time="174220">
+    <span class="german-translation">way!</span>
+    <span class="vietnamese-word">đường!</span>
+</div>
+<div class="word-pair" data-start-time="174400" data-end-time="174540">
+    <span class="german-translation">With</span>
+    <span class="vietnamese-word">Với</span>
+</div>
+<div class="word-pair" data-start-time="174540" data-end-time="174740">
+    <span class="german-translation">one</span>
+    <span class="vietnamese-word">một</span>
+</div>
+<div class="word-pair" data-start-time="174740" data-end-time="175000">
+    <span class="german-translation">pound</span>
+    <span class="vietnamese-word">pao</span>
+</div>
+<div class="word-pair" data-start-time="175000" data-end-time="175200">
+    <span class="german-translation">to</span>
+    <span class="vietnamese-word">ĐẾN</span>
+</div>
+<div class="word-pair" data-start-time="175200" data-end-time="175320">
+    <span class="german-translation">go,</span>
+    <span class="vietnamese-word">đi,</span>
+</div>
+<div class="word-pair" data-start-time="175360" data-end-time="175540">
+    <span class="german-translation">come</span>
+    <span class="vietnamese-word">đến</span>
+</div>
+<div class="word-pair" data-start-time="175540" data-end-time="175860">
+    <span class="german-translation">on!</span>
+    <span class="vietnamese-word">TRÊN!</span>
+</div>
+<div class="word-pair" data-start-time="176120" data-end-time="176400">
+    <span class="german-translation">We're</span>
+    <span class="vietnamese-word">Đã từng</span>
+</div>
+<div class="word-pair" data-start-time="176400" data-end-time="176780">
+    <span class="german-translation">working,</span>
+    <span class="vietnamese-word">đang làm việc,</span>
+</div>
+<div class="word-pair" data-start-time="177180" data-end-time="177300">
+    <span class="german-translation">we're</span>
+    <span class="vietnamese-word">đã từng</span>
+</div>
+<div class="word-pair" data-start-time="177300" data-end-time="177620">
+    <span class="german-translation">moving,</span>
+    <span class="vietnamese-word">di chuyển,</span>
+</div>
+<div class="word-pair" data-start-time="178040" data-end-time="178260">
+    <span class="german-translation">we're</span>
+    <span class="vietnamese-word">đã từng</span>
+</div>
+<div class="word-pair" data-start-time="178260" data-end-time="178540">
+    <span class="german-translation">in</span>
+    <span class="vietnamese-word">TRONG</span>
+</div>
+<div class="word-pair" data-start-time="178540" data-end-time="178720">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="178720" data-end-time="179080">
+    <span class="german-translation">silver</span>
+    <span class="vietnamese-word">bạc</span>
+</div>
+<div class="word-pair" data-start-time="179080" data-end-time="179540">
+    <span class="german-translation">grove.</span>
+    <span class="vietnamese-word">lùm cây.</span>
+</div>
+<div class="word-pair" data-start-time="180720" data-end-time="181240">
+    <span class="german-translation">Okay,</span>
+    <span class="vietnamese-word">Được rồi,</span>
+</div>
+<div class="word-pair" data-start-time="181320" data-end-time="181380">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="181380" data-end-time="181540">
+    <span class="german-translation">don't</span>
+    <span class="vietnamese-word">đừng</span>
+</div>
+<div class="word-pair" data-start-time="181540" data-end-time="182280">
+    <span class="german-translation">mind</span>
+    <span class="vietnamese-word">tâm trí</span>
+</div>
+<div class="word-pair" data-start-time="182280" data-end-time="182460">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="182460" data-end-time="182660">
+    <span class="german-translation">last</span>
+    <span class="vietnamese-word">cuối cùng</span>
+</div>
+<div class="word-pair" data-start-time="182660" data-end-time="182940">
+    <span class="german-translation">pound,</span>
+    <span class="vietnamese-word">pao,</span>
+</div>
+<div class="word-pair" data-start-time="183060" data-end-time="183200">
+    <span class="german-translation">okay?</span>
+    <span class="vietnamese-word">được rồi?</span>
+</div>
+<div class="word-pair" data-start-time="183260" data-end-time="183380">
+    <span class="german-translation">In</span>
+    <span class="vietnamese-word">TRONG</span>
+</div>
+<div class="word-pair" data-start-time="183380" data-end-time="183560">
+    <span class="german-translation">fact,</span>
+    <span class="vietnamese-word">sự thật,</span>
+</div>
+<div class="word-pair" data-start-time="183800" data-end-time="183960">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="183960" data-end-time="184080">
+    <span class="german-translation">kind</span>
+    <span class="vietnamese-word">loại</span>
+</div>
+<div class="word-pair" data-start-time="184080" data-end-time="184160">
+    <span class="german-translation">of</span>
+    <span class="vietnamese-word">của</span>
+</div>
+<div class="word-pair" data-start-time="184160" data-end-time="184440">
+    <span class="german-translation">like</span>
+    <span class="vietnamese-word">giống</span>
+</div>
+<div class="word-pair" data-start-time="184440" data-end-time="185060">
+    <span class="german-translation">the</span>
+    <span class="vietnamese-word">cái</span>
+</div>
+<div class="word-pair" data-start-time="185060" data-end-time="185360">
+    <span class="german-translation">last</span>
+    <span class="vietnamese-word">cuối cùng</span>
+</div>
+<div class="word-pair" data-start-time="185360" data-end-time="185800">
+    <span class="german-translation">pound.</span>
+    <span class="vietnamese-word">pao.</span>
+</div>
+<div class="word-pair" data-start-time="186520" data-end-time="187040">
+    <span class="german-translation">Okay,</span>
+    <span class="vietnamese-word">Được rồi,</span>
+</div>
+<div class="word-pair" data-start-time="187080" data-end-time="187160">
+    <span class="german-translation">so</span>
+    <span class="vietnamese-word">Vì thế</span>
+</div>
+<div class="word-pair" data-start-time="187160" data-end-time="187260">
+    <span class="german-translation">don't</span>
+    <span class="vietnamese-word">đừng</span>
+</div>
+<div class="word-pair" data-start-time="187260" data-end-time="187420">
+    <span class="german-translation">make</span>
+    <span class="vietnamese-word">làm</span>
+</div>
+<div class="word-pair" data-start-time="187420" data-end-time="187560">
+    <span class="german-translation">me</span>
+    <span class="vietnamese-word">Tôi</span>
+</div>
+<div class="word-pair" data-start-time="187560" data-end-time="187760">
+    <span class="german-translation">do</span>
+    <span class="vietnamese-word">LÀM</span>
+</div>
+<div class="word-pair" data-start-time="187760" data-end-time="188100">
+    <span class="german-translation">anything</span>
+    <span class="vietnamese-word">bất cứ điều gì</span>
+</div>
+<div class="word-pair" data-start-time="188100" data-end-time="188340">
+    <span class="german-translation">that</span>
+    <span class="vietnamese-word">cái đó</span>
+</div>
+<div class="word-pair" data-start-time="188340" data-end-time="188520">
+    <span class="german-translation">I'll</span>
+    <span class="vietnamese-word">Ốm</span>
+</div>
+<div class="word-pair" data-start-time="188520" data-end-time="188860">
+    <span class="german-translation">regret.</span>
+    <span class="vietnamese-word">hối tiếc.</span>
+</div>
+<div class="word-pair" data-start-time="190260" data-end-time="190780">
+    <span class="german-translation">What</span>
+    <span class="vietnamese-word">Cái gì</span>
+</div>
+<div class="word-pair" data-start-time="190780" data-end-time="190940">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="190940" data-end-time="191120">
+    <span class="german-translation">gonna</span>
+    <span class="vietnamese-word">sẽ</span>
+</div>
+<div class="word-pair" data-start-time="191120" data-end-time="191380">
+    <span class="german-translation">do</span>
+    <span class="vietnamese-word">LÀM</span>
+</div>
+<div class="word-pair" data-start-time="191380" data-end-time="191920">
+    <span class="german-translation">fat</span>
+    <span class="vietnamese-word">mập</span>
+</div>
+<div class="word-pair" data-start-time="191920" data-end-time="192340">
+    <span class="german-translation">boy,</span>
+    <span class="vietnamese-word">con trai,</span>
+</div>
+<div class="word-pair" data-start-time="192520" data-end-time="192700">
+    <span class="german-translation">huh?</span>
+    <span class="vietnamese-word">hả?</span>
+</div>
+<div class="word-pair" data-start-time="194040" data-end-time="194520">
+    <span class="german-translation">What?</span>
+    <span class="vietnamese-word">Cái gì?</span>
+</div>
+<div class="word-pair" data-start-time="197160" data-end-time="197640">
+    <span class="german-translation">Nothing,</span>
+    <span class="vietnamese-word">Không có gì,</span>
+</div>
+<div class="word-pair" data-start-time="198200" data-end-time="198600">
+    <span class="german-translation">except</span>
+    <span class="vietnamese-word">ngoại trừ</span>
+</div>
+<div class="word-pair" data-start-time="198600" data-end-time="199020">
+    <span class="german-translation">tell</span>
+    <span class="vietnamese-word">kể</span>
+</div>
+<div class="word-pair" data-start-time="199020" data-end-time="199240">
+    <span class="german-translation">you,</span>
+    <span class="vietnamese-word">Bạn,</span>
+</div>
+<div class="word-pair" data-start-time="199780" data-end-time="199800">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="199800" data-end-time="199980">
+    <span class="german-translation">think</span>
+    <span class="vietnamese-word">nghĩ</span>
+</div>
+<div class="word-pair" data-start-time="199980" data-end-time="200160">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="200160" data-end-time="200480">
+    <span class="german-translation">wonderful</span>
+    <span class="vietnamese-word">tuyệt vời</span>
+</div>
+<div class="word-pair" data-start-time="200480" data-end-time="200720">
+    <span class="german-translation">how</span>
+    <span class="vietnamese-word">Làm sao</span>
+</div>
+<div class="word-pair" data-start-time="200720" data-end-time="200900">
+    <span class="german-translation">much</span>
+    <span class="vietnamese-word">nhiều</span>
+</div>
+<div class="word-pair" data-start-time="200900" data-end-time="201160">
+    <span class="german-translation">energy</span>
+    <span class="vietnamese-word">năng lượng</span>
+</div>
+<div class="word-pair" data-start-time="201160" data-end-time="201420">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="201420" data-end-time="201660">
+    <span class="german-translation">have.</span>
+    <span class="vietnamese-word">có.</span>
+</div>
+<div class="word-pair" data-start-time="202200" data-end-time="202480">
+    <span class="german-translation">Wow,</span>
+    <span class="vietnamese-word">Ồ,</span>
+</div>
+<div class="word-pair" data-start-time="202720" data-end-time="203180">
+    <span class="german-translation">thanks!</span>
+    <span class="vietnamese-word">Cảm ơn!</span>
+</div>
+<div class="word-pair" data-start-time="203820" data-end-time="204020">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="204020" data-end-time="204100">
+    <span class="german-translation">mean,</span>
+    <span class="vietnamese-word">nghĩa là,</span>
+</div>
+<div class="word-pair" data-start-time="204120" data-end-time="204340">
+    <span class="german-translation">especially</span>
+    <span class="vietnamese-word">đặc biệt</span>
+</div>
+<div class="word-pair" data-start-time="204340" data-end-time="204860">
+    <span class="german-translation">considering</span>
+    <span class="vietnamese-word">xem xét</span>
+</div>
+<div class="word-pair" data-start-time="204860" data-end-time="205080">
+    <span class="german-translation">how</span>
+    <span class="vietnamese-word">Làm sao</span>
+</div>
+<div class="word-pair" data-start-time="205080" data-end-time="205260">
+    <span class="german-translation">tough</span>
+    <span class="vietnamese-word">khó</span>
+</div>
+<div class="word-pair" data-start-time="205260" data-end-time="205500">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="205500" data-end-time="205640">
+    <span class="german-translation">been</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="205640" data-end-time="205820">
+    <span class="german-translation">for</span>
+    <span class="vietnamese-word">vì</span>
+</div>
+<div class="word-pair" data-start-time="205820" data-end-time="205940">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="205940" data-end-time="206040">
+    <span class="german-translation">to</span>
+    <span class="vietnamese-word">ĐẾN</span>
+</div>
+<div class="word-pair" data-start-time="206040" data-end-time="206240">
+    <span class="german-translation">find</span>
+    <span class="vietnamese-word">tìm thấy</span>
+</div>
+<div class="word-pair" data-start-time="206240" data-end-time="206560">
+    <span class="german-translation">work.</span>
+    <span class="vietnamese-word">công việc.</span>
+</div>
+<div class="word-pair" data-start-time="208160" data-end-time="208640">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="208640" data-end-time="208820">
+    <span class="german-translation">know,</span>
+    <span class="vietnamese-word">biết,</span>
+</div>
+<div class="word-pair" data-start-time="208960" data-end-time="209340">
+    <span class="german-translation">thank</span>
+    <span class="vietnamese-word">cám ơn</span>
+</div>
+<div class="word-pair" data-start-time="209340" data-end-time="209980">
+    <span class="german-translation">you.</span>
+    <span class="vietnamese-word">Bạn.</span>
+</div>
+<div class="word-pair" data-start-time="210040" data-end-time="210520">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="210520" data-end-time="210640">
+    <span class="german-translation">know,</span>
+    <span class="vietnamese-word">biết,</span>
+</div>
+<div class="word-pair" data-start-time="210740" data-end-time="210840">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="210840" data-end-time="210980">
+    <span class="german-translation">mean,</span>
+    <span class="vietnamese-word">nghĩa là,</span>
+</div>
+<div class="word-pair" data-start-time="211660" data-end-time="211780">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="211780" data-end-time="212060">
+    <span class="german-translation">can't</span>
+    <span class="vietnamese-word">không thể</span>
+</div>
+<div class="word-pair" data-start-time="212060" data-end-time="212220">
+    <span class="german-translation">tell</span>
+    <span class="vietnamese-word">kể</span>
+</div>
+<div class="word-pair" data-start-time="212220" data-end-time="212380">
+    <span class="german-translation">your</span>
+    <span class="vietnamese-word">của bạn</span>
+</div>
+<div class="word-pair" data-start-time="212380" data-end-time="212740">
+    <span class="german-translation">parents</span>
+    <span class="vietnamese-word">cha mẹ</span>
+</div>
+<div class="word-pair" data-start-time="212740" data-end-time="212940">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="212940" data-end-time="213020">
+    <span class="german-translation">were</span>
+    <span class="vietnamese-word">đã từng</span>
+</div>
+<div class="word-pair" data-start-time="213020" data-end-time="213460">
+    <span class="german-translation">fired</span>
+    <span class="vietnamese-word">bị sa thải</span>
+</div>
+<div class="word-pair" data-start-time="213460" data-end-time="213940">
+    <span class="german-translation">because</span>
+    <span class="vietnamese-word">bởi vì</span>
+</div>
+<div class="word-pair" data-start-time="213940" data-end-time="214880">
+    <span class="german-translation">they'd</span>
+    <span class="vietnamese-word">họ sẽ</span>
+</div>
+<div class="word-pair" data-start-time="214880" data-end-time="214940">
+    <span class="german-translation">be</span>
+    <span class="vietnamese-word">là</span>
+</div>
+<div class="word-pair" data-start-time="214940" data-end-time="215500">
+    <span class="german-translation">disappointed.</span>
+    <span class="vietnamese-word">thất vọng.</span>
+</div>
+<div class="word-pair" data-start-time="217160" data-end-time="217620">
+    <span class="german-translation">Uh</span>
+    <span class="vietnamese-word">Ờ</span>
+</div>
+<div class="word-pair" data-start-time="217620" data-end-time="217740">
+    <span class="german-translation">-huh.</span>
+    <span class="vietnamese-word">-hả.</span>
+</div>
+<div class="word-pair" data-start-time="218900" data-end-time="219380">
+    <span class="german-translation">And</span>
+    <span class="vietnamese-word">Và</span>
+</div>
+<div class="word-pair" data-start-time="219380" data-end-time="219520">
+    <span class="german-translation">it's</span>
+    <span class="vietnamese-word">của nó</span>
+</div>
+<div class="word-pair" data-start-time="219520" data-end-time="219640">
+    <span class="german-translation">not</span>
+    <span class="vietnamese-word">không</span>
+</div>
+<div class="word-pair" data-start-time="219640" data-end-time="219780">
+    <span class="german-translation">as</span>
+    <span class="vietnamese-word">BẰNG</span>
+</div>
+<div class="word-pair" data-start-time="219780" data-end-time="219920">
+    <span class="german-translation">if</span>
+    <span class="vietnamese-word">nếu như</span>
+</div>
+<div class="word-pair" data-start-time="219920" data-end-time="220040">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="220040" data-end-time="220220">
+    <span class="german-translation">have</span>
+    <span class="vietnamese-word">có</span>
+</div>
+<div class="word-pair" data-start-time="220220" data-end-time="220340">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="220340" data-end-time="220640">
+    <span class="german-translation">boyfriend</span>
+    <span class="vietnamese-word">bạn trai</span>
+</div>
+<div class="word-pair" data-start-time="220640" data-end-time="221120">
+    <span class="german-translation">shoulder</span>
+    <span class="vietnamese-word">vai</span>
+</div>
+<div class="word-pair" data-start-time="221120" data-end-time="221360">
+    <span class="german-translation">to</span>
+    <span class="vietnamese-word">ĐẾN</span>
+</div>
+<div class="word-pair" data-start-time="221360" data-end-time="221580">
+    <span class="german-translation">cry</span>
+    <span class="vietnamese-word">khóc</span>
+</div>
+<div class="word-pair" data-start-time="221580" data-end-time="221840">
+    <span class="german-translation">on.</span>
+    <span class="vietnamese-word">TRÊN.</span>
+</div>
+<div class="word-pair" data-start-time="224660" data-end-time="225120">
+    <span class="german-translation">Well,</span>
+    <span class="vietnamese-word">Tốt,</span>
+</div>
+<div class="word-pair" data-start-time="225140" data-end-time="225360">
+    <span class="german-translation">no,</span>
+    <span class="vietnamese-word">KHÔNG,</span>
+</div>
+<div class="word-pair" data-start-time="225520" data-end-time="225680">
+    <span class="german-translation">but</span>
+    <span class="vietnamese-word">Nhưng</span>
+</div>
+<div class="word-pair" data-start-time="225680" data-end-time="225980">
+    <span class="german-translation">I...</span>
+    <span class="vietnamese-word">TÔI...</span>
+</div>
+<div class="word-pair" data-start-time="225980" data-end-time="226340">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="226340" data-end-time="226520">
+    <span class="german-translation">mean,</span>
+    <span class="vietnamese-word">nghĩa là,</span>
+</div>
+<div class="word-pair" data-start-time="226980" data-end-time="227200">
+    <span class="german-translation">if</span>
+    <span class="vietnamese-word">nếu như</span>
+</div>
+<div class="word-pair" data-start-time="227200" data-end-time="227320">
+    <span class="german-translation">it</span>
+    <span class="vietnamese-word">Nó</span>
+</div>
+<div class="word-pair" data-start-time="227320" data-end-time="227400">
+    <span class="german-translation">were</span>
+    <span class="vietnamese-word">đã từng</span>
+</div>
+<div class="word-pair" data-start-time="227400" data-end-time="227660">
+    <span class="german-translation">me,</span>
+    <span class="vietnamese-word">Tôi,</span>
+</div>
+<div class="word-pair" data-start-time="227760" data-end-time="227840">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="227840" data-end-time="228020">
+    <span class="german-translation">think</span>
+    <span class="vietnamese-word">nghĩ</span>
+</div>
+<div class="word-pair" data-start-time="228020" data-end-time="228180">
+    <span class="german-translation">I'd</span>
+    <span class="vietnamese-word">Nhận dạng</span>
+</div>
+<div class="word-pair" data-start-time="228180" data-end-time="228300">
+    <span class="german-translation">have</span>
+    <span class="vietnamese-word">có</span>
+</div>
+<div class="word-pair" data-start-time="228300" data-end-time="228680">
+    <span class="german-translation">difficulty</span>
+    <span class="vietnamese-word">khó khăn</span>
+</div>
+<div class="word-pair" data-start-time="228680" data-end-time="229080">
+    <span class="german-translation">just</span>
+    <span class="vietnamese-word">chỉ</span>
+</div>
+<div class="word-pair" data-start-time="229080" data-end-time="229300">
+    <span class="german-translation">getting</span>
+    <span class="vietnamese-word">nhận</span>
+</div>
+<div class="word-pair" data-start-time="229300" data-end-time="229540">
+    <span class="german-translation">out</span>
+    <span class="vietnamese-word">ngoài</span>
+</div>
+<div class="word-pair" data-start-time="229540" data-end-time="229620">
+    <span class="german-translation">of</span>
+    <span class="vietnamese-word">của</span>
+</div>
+<div class="word-pair" data-start-time="229620" data-end-time="229840">
+    <span class="german-translation">bed</span>
+    <span class="vietnamese-word">giường</span>
+</div>
+<div class="word-pair" data-start-time="229840" data-end-time="230000">
+    <span class="german-translation">at</span>
+    <span class="vietnamese-word">Tại</span>
+</div>
+<div class="word-pair" data-start-time="230000" data-end-time="230320">
+    <span class="german-translation">all.</span>
+    <span class="vietnamese-word">tất cả.</span>
+</div>
+<div class="word-pair" data-start-time="236160" data-end-time="236620">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="236620" data-end-time="237080">
+    <span class="german-translation">know,</span>
+    <span class="vietnamese-word">biết,</span>
+</div>
+<div class="word-pair" data-start-time="237120" data-end-time="237200">
+    <span class="german-translation">I</span>
+    <span class="vietnamese-word">TÔI</span>
+</div>
+<div class="word-pair" data-start-time="237200" data-end-time="237460">
+    <span class="german-translation">try</span>
+    <span class="vietnamese-word">thử</span>
+</div>
+<div class="word-pair" data-start-time="237460" data-end-time="237600">
+    <span class="german-translation">to</span>
+    <span class="vietnamese-word">ĐẾN</span>
+</div>
+<div class="word-pair" data-start-time="237600" data-end-time="237820">
+    <span class="german-translation">stay</span>
+    <span class="vietnamese-word">ở lại</span>
+</div>
+<div class="word-pair" data-start-time="237820" data-end-time="238340">
+    <span class="german-translation">positive.</span>
+    <span class="vietnamese-word">tích cực.</span>
+</div>
+<div class="word-pair" data-start-time="240299" data-end-time="240760">
+    <span class="german-translation">So</span>
+    <span class="vietnamese-word">Vì thế</span>
+</div>
+<div class="word-pair" data-start-time="240760" data-end-time="241220">
+    <span class="german-translation">you...</span>
+    <span class="vietnamese-word">Bạn...</span>
+</div>
+<div class="word-pair" data-start-time="241220" data-end-time="242140">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="242140" data-end-time="242380">
+    <span class="german-translation">feel</span>
+    <span class="vietnamese-word">cảm thấy</span>
+</div>
+<div class="word-pair" data-start-time="242380" data-end-time="242580">
+    <span class="german-translation">like</span>
+    <span class="vietnamese-word">giống</span>
+</div>
+<div class="word-pair" data-start-time="242580" data-end-time="242760">
+    <span class="german-translation">going</span>
+    <span class="vietnamese-word">đang đi</span>
+</div>
+<div class="word-pair" data-start-time="242760" data-end-time="243000">
+    <span class="german-translation">for</span>
+    <span class="vietnamese-word">vì</span>
+</div>
+<div class="word-pair" data-start-time="243000" data-end-time="243140">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="243140" data-end-time="243380">
+    <span class="german-translation">run?</span>
+    <span class="vietnamese-word">chạy?</span>
+</div>
+<div class="word-pair" data-start-time="247080" data-end-time="247540">
+    <span class="german-translation">Alright.</span>
+    <span class="vietnamese-word">Được rồi.</span>
+</div>
+<div class="word-pair" data-start-time="248480" data-end-time="248960">
+    <span class="german-translation">Because,</span>
+    <span class="vietnamese-word">Bởi vì,</span>
+</div>
+<div class="word-pair" data-start-time="249120" data-end-time="249180">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="249180" data-end-time="249240">
+    <span class="german-translation">know,</span>
+    <span class="vietnamese-word">biết,</span>
+</div>
+<div class="word-pair" data-start-time="249280" data-end-time="249360">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="249360" data-end-time="249500">
+    <span class="german-translation">don't</span>
+    <span class="vietnamese-word">đừng</span>
+</div>
+<div class="word-pair" data-start-time="249500" data-end-time="249760">
+    <span class="german-translation">have</span>
+    <span class="vietnamese-word">có</span>
+</div>
+<div class="word-pair" data-start-time="249760" data-end-time="250000">
+    <span class="german-translation">to.</span>
+    <span class="vietnamese-word">ĐẾN.</span>
+</div>
+<div class="word-pair" data-start-time="250120" data-end-time="250240">
+    <span class="german-translation">If</span>
+    <span class="vietnamese-word">Nếu như</span>
+</div>
+<div class="word-pair" data-start-time="250240" data-end-time="250380">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="250380" data-end-time="250620">
+    <span class="german-translation">want,</span>
+    <span class="vietnamese-word">muốn,</span>
+</div>
+<div class="word-pair" data-start-time="250720" data-end-time="250800">
+    <span class="german-translation">you</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+<div class="word-pair" data-start-time="250800" data-end-time="250900">
+    <span class="german-translation">could</span>
+    <span class="vietnamese-word">có thể</span>
+</div>
+<div class="word-pair" data-start-time="250900" data-end-time="251160">
+    <span class="german-translation">just</span>
+    <span class="vietnamese-word">chỉ</span>
+</div>
+<div class="word-pair" data-start-time="251160" data-end-time="251940">
+    <span class="german-translation">take</span>
+    <span class="vietnamese-word">lấy</span>
+</div>
+<div class="word-pair" data-start-time="251940" data-end-time="252140">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="252140" data-end-time="252380">
+    <span class="german-translation">nap</span>
+    <span class="vietnamese-word">ngủ trưa</span>
+</div>
+<div class="word-pair" data-start-time="252380" data-end-time="252660">
+    <span class="german-translation">right</span>
+    <span class="vietnamese-word">Phải</span>
+</div>
+<div class="word-pair" data-start-time="252660" data-end-time="253040">
+    <span class="german-translation">here.</span>
+    <span class="vietnamese-word">đây.</span>
+</div>
+<div class="word-pair" data-start-time="255360" data-end-time="255840">
+    <span class="german-translation">Okay.</span>
+    <span class="vietnamese-word">Được rồi.</span>
+</div>
+<div class="word-pair" data-start-time="257860" data-end-time="258339">
+    <span class="german-translation">Just</span>
+    <span class="vietnamese-word">Chỉ</span>
+</div>
+<div class="word-pair" data-start-time="258339" data-end-time="258540">
+    <span class="german-translation">for</span>
+    <span class="vietnamese-word">vì</span>
+</div>
+<div class="word-pair" data-start-time="258540" data-end-time="258680">
+    <span class="german-translation">a</span>
+    <span class="vietnamese-word">Một</span>
+</div>
+<div class="word-pair" data-start-time="258680" data-end-time="258800">
+    <span class="german-translation">little</span>
+    <span class="vietnamese-word">nhỏ bé</span>
+</div>
+<div class="word-pair" data-start-time="258800" data-end-time="259079">
+    <span class="german-translation">while.</span>
+    <span class="vietnamese-word">trong khi.</span>
+</div>
+<div class="word-pair" data-start-time="259579" data-end-time="259980">
+    <span class="german-translation">Okay.</span>
+    <span class="vietnamese-word">Được rồi.</span>
+</div>
+<div class="word-pair" data-start-time="278220" data-end-time="279620">
+    <span class="german-translation">You</span>
+    <span class="vietnamese-word">Bạn</span>
+</div>
+
+
+
+
+        
+        <div class="player-fixed-bottom">
+        <audio id="audioPlayer" controls>
+            <source src="audio.mkv" type="audio/mpeg">
+            Ihr Browser unterstützt das Audio-Element nicht.
+        </audio>
+        <div class="player-controls">
+            <button id="toggleVietnamese" class="toggle-btn active">Vietnamesisch an/aus</button>
+            <button id="toggleGerman" class="toggle-btn active">Deutsch an/aus</button>
+            <button class="speed-btn" data-speed="0.5">0.5x</button>
+            <button class="speed-btn" data-speed="1.0">1.0x</button>
+            <button class="speed-btn" data-speed="1.5">1.5x</button>
+            <button class="speed-btn" data-speed="2.0">2.0x</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const audioPlayer = document.getElementById('audioPlayer');
+            const toggleVietnameseBtn = document.getElementById('toggleVietnamese');
+            const toggleGermanBtn = document.getElementById('toggleGerman');
+            const vietnameseWords = document.querySelectorAll('.vietnamese-word');
+            const germanWords = document.querySelectorAll('.german-translation');
+            const wordPairs = document.querySelectorAll('.word-pair');
+            const speedButtons = document.querySelectorAll('.speed-btn');
+
+            let lastHighlightedWord = null;
+
+            function toggleWords(elements, button) {
+                const isActive = button.classList.toggle('active');
+                elements.forEach(el => {
+                    el.classList.toggle('hidden', !isActive);
+                });
+            }
+
+            toggleVietnameseBtn.addEventListener('click', () => {
+                toggleWords(vietnameseWords, toggleVietnameseBtn);
+            });
+
+            toggleGermanBtn.addEventListener('click', () => {
+                toggleWords(germanWords, toggleGermanBtn);
+            });
+
+            audioPlayer.addEventListener('timeupdate', () => {
+                const currentTime = audioPlayer.currentTime * 1000;
+                
+                let found = false;
+                wordPairs.forEach(pair => {
+                    const startTime = parseInt(pair.dataset.startTime, 10);
+                    const endTime = parseInt(pair.dataset.endTime, 10);
+
+                    if (currentTime >= startTime && currentTime <= endTime) {
+                        if (lastHighlightedWord !== pair) {
+                            if (lastHighlightedWord) {
+                                lastHighlightedWord.classList.remove('current-word');
+                            }
+                            pair.classList.add('current-word');
+                            lastHighlightedWord = pair;
+                            pair.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                        }
+                        found = true;
+                    }
+                });
+
+                if (!found && lastHighlightedWord) {
+                    lastHighlightedWord.classList.remove('current-word');
+                    lastHighlightedWord = null;
+                }
+            });
+
+            speedButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const speed = parseFloat(button.dataset.speed);
+                    audioPlayer.playbackRate = speed;
+                    
+                    speedButtons.forEach(btn => btn.classList.remove('active'));
+                    button.classList.add('active');
+                });
+            });
+
+            audioPlayer.playbackRate = 1.0;
+            const defaultSpeedButton = document.querySelector('.speed-btn[data-speed="1.0"]');
+            if (defaultSpeedButton) {
+                defaultSpeedButton.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>
